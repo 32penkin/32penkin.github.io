@@ -28,7 +28,7 @@
         <article class="policy">
           <p class="eyebrow">Privacy Policy</p>
           <h1>HookScore Privacy Policy</h1>
-          <p class="meta">Last updated: October 28, 2026</p>
+          <p class="meta">Last updated: December 21, 2026</p>
           <p class="lede">
             This policy explains what HookScore collects and processes when you create an
             account, use a free guest check, or ask the app to score a short-form video hook.
@@ -120,33 +120,48 @@
 
           <h3>Usage analytics</h3>
           <p>
-            The app records a small set of in-app events (for example: app opened, hook check
-            started or completed with a score range, code applied, score card or invite shared,
-            invite link opened) together with the app's random device UUID, your account
-            identifier when you are signed in, platform, app version and device language. Events
-            never include your hook text, video, email or other free text, and never include the
-            invite code you share. HookScore stores them in its own Supabase database and uses them
-            only to understand which features and channels work; no third-party analytics service
-            receives them. Raw events are deleted after 180 days; only daily totals are kept. You
-            can turn usage analytics off in Settings. Events linked to your account are deleted
-            when you delete the account.
+            The app records in-app events, for example: app opened, sign-up (recorded by our
+            server, with the sign-in method), hook check started, completed (with a score range)
+            or failed, daily limit reached, code applied or rejected, score card or invite shared,
+            rating prompt shown, store page opened, install source, and app links opened. Each
+            event includes its time, the app's random device UUID, your account identifier when
+            you are signed in, platform, app version, and the device language and region setting.
+            Events never include your hook text, video, email or anything you type, and never
+            include the invite code you share. Link and campaign names (for example "tiktok" or a
+            creator's code) are kept only as short tokens of letters and digits. HookScore stores
+            events in its own Supabase database and uses them only to understand which features
+            and channels work; no third-party analytics service receives them. Raw events are
+            deleted after 180 days; after that only aggregated totals are kept.
+          </p>
+          <p>
+            Usage analytics is on by default. When you are signed in, you can turn it off in
+            Settings; this stops in-app events from this device. Events from the first launch and
+            from guest use are sent before you can change this setting. The sign-up event and the
+            install source (see below) are recorded even when usage analytics is off. Events linked
+            to your account are deleted when you delete the account.
           </p>
 
           <h3>Install source and invite links</h3>
           <p>
-            On Android the app reads the Google Play install referrer once to learn which link you
-            installed from (for example "tiktok" or a creator code) and stores that channel with
-            your account. HookScore keeps only the channel name, campaign and creator code, not the
-            full referrer. If you open a HookScore invite or creator link, the app remembers the
-            code and its channel on your device until you sign in, then applies the code and stores
-            the channel with your account. On iOS the install source is not available to the app.
+            On Android the app reads the Google Play install referrer on its first launch to learn
+            which link you installed from (for example "tiktok", a creator link, or "organic").
+            HookScore keeps the source, medium and campaign names and the time of the first launch,
+            not the full referrer. The app records them in usage analytics with the device UUID
+            and, when you sign in, stores them with your account. If the referrer contains a
+            creator or invite code, the app applies it after you sign in, like any other code. If
+            you open a HookScore invite or creator link, the app saves the code on your device for
+            up to 30 days and applies it when you sign in; if no install source is known yet (for
+            example on iOS), it also stores the link's channel with your account. On iOS the app
+            does not read an install source. Turning off usage analytics does not stop the install
+            source from being stored with your account.
           </p>
 
           <h3>Store ratings</h3>
           <p>
             The app may ask Apple or Google to show their rating prompt after a few successful
-            checks. The prompt is shown by the store, and HookScore does not receive your rating or
-            review through it.
+            checks with a good score, at most once every 90 days. The prompt is shown by the store,
+            and HookScore does not receive your rating or review through it. The app records only
+            that it asked for the prompt, and that you opened the store page from Settings.
           </p>
 
           <h3>Result reports</h3>
@@ -222,7 +237,7 @@
             Authenticated hook history, usage records, bonus checks, and code redemptions are
             retained while your account remains active. Guest UUID usage records are retained as
             needed to enforce the guest check limit. Raw usage analytics events are deleted after
-            180 days; after that only daily totals per event and platform, without identifiers,
+            180 days; after that only aggregated totals, without account or device identifiers,
             are kept. Local guest UUID storage remains on your device until you clear app data or
             browser storage.
           </p>
@@ -232,9 +247,12 @@
             Apple. If Apple does not confirm the revocation, the account is not deleted and the
             app asks you to try again. HookScore then deletes your account and the data linked to
             it: saved history, usage records, bonus checks, code redemptions, your invite code,
-            usage analytics events and install source linked to the account, and stored Apple
-            tokens. Events recorded with only the guest device UUID before you signed in are no
-            longer linked to you and are deleted after 180 days. A record that a deletion was requested and completed, with
+            usage analytics events recorded while you were signed in, the install source saved
+            with the account, and stored Apple tokens. Events recorded with only the device UUID
+            (for example before you signed in) do not contain your account identifier and are
+            deleted 180 days after they were recorded. The device UUID stays on your device until
+            you clear app data, so if you create a new account on the same device, these events
+            can be linked to it. A record that a deletion was requested and completed, with
             the account email and timestamps, is kept as proof of the deletion. Reported results
             stay available for safety review without your account identifier or email address.
           </p>
