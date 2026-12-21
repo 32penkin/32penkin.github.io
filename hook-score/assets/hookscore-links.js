@@ -8,7 +8,7 @@
   'use strict';
 
   var PLAY_PACKAGE = 'com.hookscore.app';
-  var APP_STORE_ID = '6822250563'; // ascAppId from apps/mobile/eas.json — confirm with the live App Store URL.
+  var APP_STORE_ID = '6822250563'; // live: https://apps.apple.com/app/id6822250563
   // App Store Connect > Analytics > Campaigns shows the provider token. Leave null until known:
   // without it the App Store link carries no campaign data.
   var APP_STORE_PROVIDER_TOKEN = null;
